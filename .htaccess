@@ -1,0 +1,12 @@
+# Запретить прямой доступ к файлам config/
+<FilesMatch "^tokens\.json$">
+    Require all denied
+</FilesMatch>
+
+# Разрешить POST на install.php
+<Files "install.php">
+    Require all granted
+</Files>
+
+# Скрыть листинг директорий
+Options -Indexes

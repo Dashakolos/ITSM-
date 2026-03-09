@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITSM Incident Tracker</title>
+	<link rel="stylesheet" href="/itsm-app/css/style.css">
+    <script src="https://cdn.bitrix24.ru/bx24/v1/lib.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>ITSM Incident Tracker</h1>
+        
+        <div class="card">
+            <h2>Создать инцидент</h2>
+            <div id="form-message"></div>
+            
+            <form id="incident-form">
+                <div class="form-group">
+                    <label>Заголовок <span class="required">*</span></label>
+                    <input type="text" name="title" required placeholder="Описание проблемы">
+                </div>
+                
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea name="description" placeholder="Подробности..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Исполнитель <span class="required">*</span></label>
+                        <select name="assignee_id" required>
+                            <option value="">Загрузка...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Приоритет</label>
+                        <select name="priority">
+                            <option value="low">Низкий</option>
+                            <option value="medium" selected>Средний</option>
+                            <option value="high">Высокий</option>
+                            <option value="critical">Критический</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit">Создать</button>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h2>Инциденты</h2>
+            <div id="incidents-list">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 style="margin: 0;">Редактировать</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="edit-form">
+                <input type="hidden" name="id" id="edit-id">
+                
+                <div class="form-group">
+                    <label>Заголовок <span class="required">*</span></label>
+                    <input type="text" name="title" id="edit-title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea name="description" id="edit-description"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Исполнитель <span class="required">*</span></label>
+                        <select name="assignee_id" id="edit-assignee" required></select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Статус</label>
+                        <select name="status" id="edit-status">
+                            <option value="new">Новый</option>
+                            <option value="in_progress">В работе</option>
+                            <option value="resolved">Решён</option>
+                            <option value="closed">Закрыт</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Приоритет</label>
+                    <select name="priority" id="edit-priority">
+                        <option value="low">Низкий</option>
+                        <option value="medium">Средний</option>
+                        <option value="high">Высокий</option>
+                        <option value="critical">Критический</option>
+                    </select>
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit">Сохранить</button>
+                    <button type="button" class="btn-small" onclick="closeModal()" style="background: #9ca3af;">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/itsm-app/js/app.js"></script>
+</body>
+</html>
